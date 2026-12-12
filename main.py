@@ -1,33 +1,41 @@
-# Error Message v2 (11 Dec round-1 iteration, rank 1,846/2,962).
-# Round-1 lesson: the entry above us won on a specific incident
-# (a washing machine adopting a sock), not a generic pun. Our
-# sleep-404 premise was generic. New premise: one concrete
-# incident - labelled leftovers deleted by a brother who then
-# reviews them - with the 410 Gone code doing the setup work.
+# Error Message — round-2 iteration, final 13 Dec 07:00 WIB.
+# R2 rank 1,010/3,941: the leftovers-review premise landed
+# mid-field. New premise: a 409 Conflict between two named
+# authorities — Grandma's recipe and a blood pressure chart
+# filing a formal objection. Specific incident, punchline
+# on the final words, economy of words. Gate: 25 words max.
+# Revision notes, 12 Dec round-2 read:
+# - Leftovers at 1,010: funny, but brother-eats-food is a
+#   crowded incident in a 3,941 field.
+# - 409 Conflict needs two authorities disagreeing; the
+#   recipe and the blood pressure chart supply both.
+# - Formal objection is bureaucratic language applied to
+#   a pinch of salt; that mismatch is the punchline.
+# - Nineteen words, well inside the 25-word gate.
+# - Grandma stays undefeated; the chart files paperwork.
 import os
 import sys
 
-CODE = "ERROR 410: Gone"
-INCIDENT = "the leftovers you labelled 'DO NOT EAT' were deleted by your brother"
-PUNCH = "who left a review: '4 stars, needed salt'."
+CODE = "ERROR 409: Conflict"
+INCIDENT = "Grandma's recipe says 'a pinch of salt'"
+PUNCH = "and your blood pressure chart has filed a formal objection."
 MAX_WORDS = 25
 
 
-def build():
-    # Code, incident, and punchline must stay fused in one breath.
+def build() -> str:
     text = CODE + " \u2014 " + INCIDENT + ", " + PUNCH
     words = text.split()
     if not 1 <= len(words) <= MAX_WORDS:
         raise ValueError("word count outside gate")
     if text.count(".") != 1 or not text.endswith("."):
         raise ValueError("must be exactly one sentence")
-    for token in ("ERROR 410", "DO NOT EAT", "4 stars"):
+    for token in ("ERROR 409", "pinch of salt", "formal objection"):
         if token not in text:
             raise ValueError("missing " + token)
     return text
 
 
-def main():
+def main() -> int:
     text = build()
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
